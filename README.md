@@ -7,7 +7,7 @@ uv add django
 # 2. Настройка окружения
 Создайте файл .env в корне проекта:
 
-DJANGO_SECRET_KEY=какой‑нибудь_секрет
+DJANGO_SECRET_KEY=секрет
 DJANGO_DEBUG=1
 DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
 # 3. Миграции
