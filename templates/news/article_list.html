@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Новости{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Последние новости</h1>
+
+<form method="get" class="search-form">
+    <input type="text" name="title" placeholder="Фильтр по заголовку" value="{{ request.GET.title }}">
+    <button type="submit">Искать</button>
+</form>
+
+{% if articles %}
+    {% for article in articles %}
+        <article class="article-card">
+            <h2>
+                <a href="{% url 'news:article_detail' article.pk %}">
+                    {{ article.title }}
+                </a>
+            </h2>
+            <div class="article-meta">
+                Автор: {{ article.author.username }},
+                опубликовано: {{ article.created_at|date:"d.m.Y H:i" }}
+            </div>
+            <div class="article-content">
+                {{ article.content|truncatechars:200 }}
+            </div>
+        </article>
+    {% endfor %}
+{% else %}
+    <p>Новостей пока нет.</p>
+{% endif %}
+{% endblock %}

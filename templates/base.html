@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Новости{% endblock %}</title>
+    <style>
+    :root {
+        --bg: #f5f5f7;
+        --bg-card: #ffffff;
+        --bg-header: #022c22;      /* тёмно-зелёный */
+        --bg-header-dark: #01140f; /* ещё темнее для градиента */
+        --border-subtle: #e5e7eb;
+        --text-main: #0f172a;
+        --text-muted: #6b7280;
+        --accent: #10b981;         /* emerald / mint [web:2][web:14] */
+        --accent-hover: #059669;
+        --link: #059669;
+        --link-hover: #047857;
+        --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at top, #dcfce7 0, #f5f5f7 45%, #f9fafb 100%); /* мягкий зеленоватый фон [web:16] */
+        color: var(--text-main);
+    }
+
+    header {
+        background: linear-gradient(135deg, var(--bg-header), var(--bg-header-dark));
+        color: #e5e7eb;
+        padding: 16px 24px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.35);
+    }
+
+    header a {
+        color: #f9fafb;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    header a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    main {
+        max-width: 880px;
+        margin: 28px auto 40px;
+        padding: 0 16px 40px;
+    }
+
+    .page-title {
+        margin: 0 0 18px;
+        font-size: 26px;
+        letter-spacing: 0.01em;
+    }
+
+    .article-card {
+        background-color: var(--bg-card);
+        border-radius: 14px;
+        padding: 18px 22px;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid var(--border-subtle);
+        transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+                    border-color 0.12s ease-out;
+    }
+
+    .article-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+        border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .article-card h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+    }
+
+    .article-card h2 a {
+        color: var(--text-main);
+        text-decoration: none;
+    }
+
+    .article-card h2 a:hover {
+        color: var(--accent);
+    }
+
+    .article-meta {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+    }
+
+    .article-content {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #111827;
+    }
+
+    .search-form {
+        margin-bottom: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .search-form input[type="text"] {
+        padding: 9px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--border-subtle);
+        width: 70%;
+        max-width: 360px;
+        font-size: 14px;
+        transition: border-color 0.12s ease-out, box-shadow 0.12s ease-out;
+    }
+
+    .search-form input[type="text"]:focus {
+        outline: none;
+        border-color: rgba(16, 185, 129, 0.65);
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .search-form button {
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg, var(--accent), #34d399);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+        transition: transform 0.1s ease-out, box-shadow 0.1s ease-out,
+                    background 0.1s ease-out;
+    }
+
+    .search-form button:hover {
+        background: linear-gradient(135deg, var(--accent-hover), #10b981);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(16, 185, 129, 0.45);
+    }
+
+    .search-form button:active {
+        transform: translateY(0);
+        box-shadow: 0 3px 12px rgba(16, 185, 129, 0.30);
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 14px;
+        font-size: 14px;
+        color: var(--link);
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        color: var(--link-hover);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 18px 16px 20px;
+        font-size: 13px;
+        color: #6b7280;
+        border-top: 1px solid var(--border-subtle);
+        margin-top: 32px;
+    }
+
+    footer span {
+        color: var(--accent);
+        font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+        header {
+            padding: 12px 16px;
+        }
+        main {
+            margin-top: 20px;
+        }
+        .article-card {
+            padding: 16px 16px;
+        }
+        .page-title {
+            font-size: 22px;
+        }
+        .search-form input[type="text"] {
+            width: 100%;
+        }
+    }
+</style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<header>
+    <a href="{% url 'news:article_list' %}">Лента новостей</a>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    Пример новостного приложения на <span>Django</span>
+</footer>
+</body>
+</html>
